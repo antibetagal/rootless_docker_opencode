@@ -1,0 +1,13 @@
+FROM node:22-bookworm-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git curl ca-certificates ripgrep \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install OpenCode globally
+RUN npm install -g opencode-ai
+
+# Use the existing non-root 'node' user (UID 1000)
+USER node
+WORKDIR /workspace
+

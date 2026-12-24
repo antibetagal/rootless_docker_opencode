@@ -1,0 +1,82 @@
+services:
+  llama-server:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    container_name: llama-server
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      # Optional: uncomment below if auto-downloading from Hugging Face
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    environment:
+      # LLAMA_ARG_MODEL: /models/your-model.gguf
+      # Optional: replace LLAMA_ARG_MODEL above with a Hugging Face repo instead
+      # LLAMA_ARG_HF_REPO: ggml-org/gemma-4-12b-it-GGUF
+      LLAMA_ARG_HOST: 0.0.0.0
+      LLAMA_ARG_PORT: 8080
+      LLAMA_ARG_N_GPU_LAYERS: 99
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    networks:
+      - agent_net
+
+# Version 1.x
+  opencode:
+    build:
+      context: .
+      dockerfile: Dockerfile.opencode
+    container_name: sandbox-opencode
+    depends_on:
+      - llama-server
+    stdin_open: true
+    tty: true
+    # Security hardening
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 4g
+    volumes:
+      # Mount ONLY your target project directory
+      - ./workspace:/workspace:rw
+      # Mount OpenCode config read-only
+      - ./opencode.json:/home/node/.config/opencode/opencode.json:ro
+    networks:
+      - agent_net
+    command: opencode
+
+# Version 2.x
+  opencode2:
+    image: ghcr.io/anomalyco/opencode:2.0.0
+    container_name: sandbox-opencode
+    depends_on:
+      - llama-server
+    stdin_open: true
+    tty: true
+    # Security hardening
+    cap_drop:
+      - ALL
+    # security_opt:
+    #   - no-new-privileges:true
+    # pids_limit: 256
+    # mem_limit: 4g
+    volumes:
+      # Mount ONLY your target project directory
+      - ./workspace:/workspace:rw
+      # Mount OpenCode config read-only
+      - ./opencode.json:/root/.config/opencode/opencode.json:ro
+    networks:
+      - agent_net
+
+networks:
+  agent_net:
+    driver: bridge
+    # Set internal: true after pulling your model for full air-gapped isolation
+    internal: false
+
