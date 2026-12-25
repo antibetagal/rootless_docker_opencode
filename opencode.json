@@ -6,7 +6,7 @@
       "npm": "@ai-sdk/openai-compatible",
       "name": "llama_local (Local LLM)",
       "options": {
-        "baseURL": "http://llama-server:8080/v1",
+        "baseURL": "http://llama-3060:8080/v1"
       },
       "models": {
         "ggml-org/Qwen3.5-0.8B-GGUF:Q8_0": {
