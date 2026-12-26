@@ -26,12 +26,12 @@ services:
     container_name: llama-1050ti
     restart: unless-stopped
     ports:
-      - "8081:8080"
+      - "8081:8081"
     volumes:
       - ~/.cache/huggingface:/root/.cache/huggingface
     environment:
       LLAMA_ARG_HOST: 0.0.0.0
-      LLAMA_ARG_PORT: 8080
+      LLAMA_ARG_PORT: 8081
       LLAMA_ARG_N_GPU_LAYERS: 99
       LLAMA_ARG_CONTEXT_SIZE: 2048
     deploy:
@@ -45,7 +45,7 @@ services:
       - agent_net
 
 # Version 1.x
-  opencodeV1:
+  opencode1:
     build:
       context: .
       dockerfile: Dockerfile.opencode
@@ -66,16 +66,18 @@ services:
       - ./workspace:/workspace:rw
       # Mount OpenCode config read-only
       - ./opencodeV1.json:/home/node/.config/opencode/opencode.json:ro
+    working_dir: /workspace
     networks:
       - agent_net
     command: opencode
 
 # Version 2.x
-  opencodeV2:
-    image: ghcr.io/anomalyco/opencode:2.0.0
+  opencode2:
+    image: ghcr.io/anomalyco/opencode:2.6.7
     container_name: sandbox-opencode
     depends_on:
       - llama-3060
+      - llama-1050ti
     stdin_open: true
     tty: true
     # Security hardening
@@ -89,7 +91,9 @@ services:
       # Mount ONLY your target project directory
       - ./workspace:/workspace:rw
       # Mount OpenCode config read-only
-      - ./opencodeV2.json:/root/.config/opencode/opencode.json:ro
+      - ./opencodeV2.jsonc:/root/.config/opencode/opencode.jsonc:ro
+    working_dir: /workspace
+    command: busybox -c "opencode"
     networks:
       - agent_net
 

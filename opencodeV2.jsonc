@@ -1,0 +1,42 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "llama-1050ti": {
+      "name": "llama-1050ti (Local Server)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://llama-1050ti:8081/v1"
+      },
+      "models": {
+        "ggml-org/Qwen3.5-0.8B-GGUF:Q8_0": {
+          "name": "Small Qwen3.5 (Local LLM)",
+          "capabilities": { "tools": true },
+          "limit": { "context": 32768, "output": 4096 }
+        }
+      }
+    },
+    "llama-3060": {
+      "name": "llama-3060 (Local Server)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://llama-3060:8080/v1"
+      },
+      "models": {
+        "google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0": {
+          "name": "Big Gemma4 (Local LLM)",
+          "capabilities": { "tools": true },
+          "limit": { "context": 65536, "output": 8192 }
+        }
+      }
+    }
+  },
+  // Optional: Assign them to default and lightweight roles
+  "small_model": "llama-1050ti/ggml-org/Qwen3.5-0.8B-GGUF:Q8_0",
+  "model": "llama-3060/google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
+    "permissions": [
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+  ],
+}

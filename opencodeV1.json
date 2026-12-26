@@ -1,26 +1,16 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "llama_local/ggml-org/Qwen3.5-0.8B-GGUF:Q8_0",
+  "model": "llama_1050ti/ggml-org/Qwen3.5-0.8B-GGUF:Q8_0",
   "provider": {
-    "llama_local": {
+    "llama_1050ti": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "llama_local (Local LLM)",
+      "name": "llama_1050ti (Local Server)",
       "options": {
-        "baseURL": "http://llama-1050ti:8080/v1"
+        "baseURL": "http://llama-1050ti:8081/v1"
       },
       "models": {
         "ggml-org/Qwen3.5-0.8B-GGUF:Q8_0": {
           "name": "ggml-org/Qwen3.5-0.8B-GGUF:Q8_0",
-          "capabilities": {
-            "tools": true
-          },
-          "limit": {
-            "context": 65536,
-            "output": 8192
-          }
-        },
-        "google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0": {
-          "name": "google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0",
           "capabilities": {
             "tools": true
           },
