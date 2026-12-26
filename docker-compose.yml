@@ -4,12 +4,12 @@ services:
     container_name: llama-3060
     restart: unless-stopped
     ports:
-      - "8080:8080"
+      - "3060:3060"
     volumes:
       - ~/.cache/huggingface:/root/.cache/huggingface
     environment:
       LLAMA_ARG_HOST: 0.0.0.0
-      LLAMA_ARG_PORT: 8080
+      LLAMA_ARG_PORT: 3060
       LLAMA_ARG_N_GPU_LAYERS: 99
       LLAMA_ARG_CONTEXT_SIZE: 65536
     deploy:
@@ -26,12 +26,12 @@ services:
     container_name: llama-1050ti
     restart: unless-stopped
     ports:
-      - "8081:8080"
+      - "1050:1050"
     volumes:
       - ~/.cache/huggingface:/root/.cache/huggingface
     environment:
       LLAMA_ARG_HOST: 0.0.0.0
-      LLAMA_ARG_PORT: 8080
+      LLAMA_ARG_PORT: 1050
       LLAMA_ARG_N_GPU_LAYERS: 99
       LLAMA_ARG_CONTEXT_SIZE: 2048
     deploy:
@@ -45,7 +45,7 @@ services:
       - agent_net
 
 # Version 1.x
-  opencodeV1:
+  opencode1:
     build:
       context: .
       dockerfile: Dockerfile.opencode
@@ -71,8 +71,8 @@ services:
     command: opencode
 
 # Version 2.x
-  opencodeV2:
-    image: ghcr.io/anomalyco/opencode:2.0.0
+  opencode2:
+    image: ghcr.io/anomalyco/opencode:2.6.7
     container_name: sandbox-opencode
     depends_on:
       - llama-3060

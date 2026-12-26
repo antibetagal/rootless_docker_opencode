@@ -6,7 +6,7 @@
       "npm": "@ai-sdk/openai-compatible",
       "name": "llama_local (Local LLM)",
       "options": {
-        "baseURL": "http://llama-1050ti:8080/v1"
+        "baseURL": "http://llama-1050ti:1050/v1"
       },
       "models": {
         "ggml-org/Qwen3.5-0.8B-GGUF:Q8_0": {
@@ -15,8 +15,8 @@
             "tools": true
           },
           "limit": {
-            "context": 65536,
-            "output": 8192
+            "context": 2048,
+            "output": 4096
           }
         },
         "google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0": {
